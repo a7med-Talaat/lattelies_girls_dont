@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
   Copy,
   ExternalLink,
   Music,
-  Play,
   Sparkles,
   Users,
   X,
@@ -31,12 +30,6 @@ export const EpisodeModal: React.FC<EpisodeModalProps> = ({
   onNext,
   onCopyLink,
 }) => {
-  const [showEmbed, setShowEmbed] = useState(false);
-
-  useEffect(() => {
-    setShowEmbed(false);
-  }, [episode.id]);
-
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -50,8 +43,6 @@ export const EpisodeModal: React.FC<EpisodeModalProps> = ({
       document.body.style.overflow = '';
     };
   }, [onClose, onPrev, onNext, hasPrev, hasNext]);
-
-  const embedUrl = `https://www.tiktok.com/embed/v2/${episode.id}?lang=en-US`;
 
   return (
     <div
@@ -75,55 +66,11 @@ export const EpisodeModal: React.FC<EpisodeModalProps> = ({
 
         <div className="modal-media-col">
           <div className="modal-media-stage">
-            {showEmbed ? (
-              <iframe
-                key={episode.id}
-                src={embedUrl}
-                title={episode.title}
-                className="modal-iframe"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                allowFullScreen
-              />
-            ) : (
-              <div className="modal-photo-view stripe-bg">
-                <div className="modal-cover-frame">
-                  <img src={episode.thumbnail} alt={episode.title} />
-                  {episode.type === 'video' && (
-                    <button
-                      type="button"
-                      className="modal-cover-play"
-                      onClick={() => setShowEmbed(true)}
-                      aria-label="Load live TikTok video player"
-                    >
-                      <span className="ep-play-circle" style={{ transform: 'scale(1)' }}>
-                        <Play size={26} fill="currentColor" style={{ marginLeft: 3 }} />
-                      </span>
-                      <span className="modal-cover-play-label">Play TikTok Embed</span>
-                    </button>
-                  )}
-                </div>
+            <div className="modal-photo-view stripe-bg">
+              <div className="modal-cover-frame">
+                <img src={episode.thumbnail} alt={episode.title} />
               </div>
-            )}
-          </div>
-
-          <div className="modal-media-bar">
-            <button
-              type="button"
-              className="modal-media-toggle"
-              onClick={() => setShowEmbed((prev) => !prev)}
-            >
-              {showEmbed ? (
-                <>
-                  <Sparkles size={13} />
-                  Back to Cover Image
-                </>
-              ) : (
-                <>
-                  <Play size={13} fill="currentColor" />
-                  {episode.type === 'video' ? 'Load Live TikTok Player' : 'Try TikTok Embed'}
-                </>
-              )}
-            </button>
+            </div>
           </div>
         </div>
 

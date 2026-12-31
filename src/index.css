@@ -1797,15 +1797,6 @@ section[id] {
   overflow: hidden;
 }
 
-.modal-iframe {
-  width: 100%;
-  height: 100%;
-  min-height: 490px;
-  flex: 1;
-  border: none;
-  background: #0f1722;
-}
-
 .modal-photo-view {
   width: 100%;
   height: 100%;
@@ -1814,7 +1805,7 @@ section[id] {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.25rem 1.25rem 0.75rem;
+  padding: 1.35rem;
 }
 
 .modal-cover-frame {
@@ -1833,69 +1824,9 @@ section[id] {
 
 .modal-cover-frame img {
   max-width: 100%;
-  max-height: 68vh;
+  max-height: 76vh;
   display: block;
   object-fit: cover;
-}
-
-.modal-cover-play {
-  position: absolute;
-  inset: 0;
-  background: rgba(61, 13, 26, 0.24);
-  border: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  cursor: pointer;
-  transition: background 0.18s ease;
-}
-
-.modal-cover-play:hover {
-  background: rgba(61, 13, 26, 0.36);
-}
-
-.modal-cover-play-label {
-  background: rgba(255, 255, 255, 0.96);
-  color: var(--cherry-deep);
-  border: 2px solid var(--cherry-deep);
-  border-radius: 999px;
-  padding: 0.24rem 0.75rem;
-  font-size: 0.72rem;
-  font-weight: 800;
-  box-shadow: 0 3px 0 rgba(92, 11, 31, 0.16);
-}
-
-.modal-media-bar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.7rem 1rem;
-  background: rgba(255, 250, 245, 0.96);
-  border-top: 2px solid var(--border-cherry);
-  flex-shrink: 0;
-}
-
-.modal-media-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.38rem;
-  padding: 0.44rem 0.95rem;
-  border-radius: 999px;
-  border: 2px solid var(--cherry-deep);
-  background: #ffffff;
-  color: var(--cherry-deep);
-  font-size: 0.78rem;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 3px 0 rgba(92, 11, 31, 0.18);
-  transition: transform 0.16s ease, background 0.16s ease;
-}
-
-.modal-media-toggle:hover {
-  background: var(--pink-soft);
-  transform: translateY(-1px);
 }
 
 .modal-info-col {
@@ -3453,9 +3384,6 @@ section[id] {
   }
   .modal-media-stage {
     min-height: 360px;
-  }
-  .modal-iframe {
-    min-height: 420px;
   }
   .modal-info-col {
     max-height: none;
