@@ -41,7 +41,7 @@ const MARQUEE_ITEMS = [
   'CHAT WITH FAMI & HAMSA',
   '4 GIRLY MINI-GAMES LIVE',
   'MAIN CHARACTER ENERGY',
-  '36 TIKTOK EPISODES BREWING',
+  '37 TIKTOK EPISODES BREWING',
   'ICED LATTES & BOUNDARIES',
 ];
 
@@ -100,12 +100,12 @@ export function App() {
   };
 
   const featuredEpisodes = useMemo(() => {
+    const finalSip = EPISODES.find((e) => e.id === '7725504260015688980')!;
     const part2 = EPISODES.find((e) => e.id === '7724275947523902740')!;
-    const part1 = EPISODES.find((e) => e.id === '7723717521194503444')!;
     const fave = EPISODES.find((e) => e.id === '7674309033188134164')!;
     return [
-      { ep: part2, label: '✨ Latest Finale • Pt 2', tint: 'pink-tint' },
-      { ep: part1, label: '🌟 2026 Finale • Pt 1', tint: 'blue-tint' },
+      { ep: finalSip, label: '✨ Final Sip of 2026', tint: 'pink-tint' },
+      { ep: part2, label: '🌟 2026 Finale • Pt 2', tint: 'blue-tint' },
       { ep: fave, label: '💖 Fan Favorite', tint: 'butter-tint' },
     ];
   }, []);
@@ -246,7 +246,7 @@ export function App() {
               Fami &amp; Hamsa
             </a>
             <a href="#episodes" className="nav-link">
-              All 36 Eps
+              All {PROFILE.totalPosts} Eps
             </a>
             <a href="#eras" className="nav-link">
               Eras
@@ -316,7 +316,7 @@ export function App() {
                 { href: '#ticket', emoji: '🎟️', label: 'Your Ticket' },
                 { href: '#besties', emoji: '🎙️', label: 'Fami & Hamsa' },
                 { href: '#mood-pull', emoji: '☕️', label: 'Mood Pull' },
-                { href: '#episodes', emoji: '🍒', label: 'All 36 Eps' },
+                { href: '#episodes', emoji: '🍒', label: `All ${PROFILE.totalPosts} Eps` },
                 { href: '#eras', emoji: '📖', label: 'The 4 Eras' },
                 { href: '#about', emoji: '💌', label: 'Collabs & About' },
               ].map((item) => (
@@ -379,7 +379,7 @@ export function App() {
             <div className="hero-cta-row">
               <a href="#episodes" className="btn btn-pink">
                 <Play size={16} fill="currentColor" />
-                Binge All 36 Episodes
+                Binge All {PROFILE.totalPosts} Episodes
               </a>
               <a href="#games" className="btn btn-butter">
                 🎮 Play Mini Games
@@ -715,7 +715,7 @@ export function App() {
               >
                 <option value="latest">Sort: Latest First</option>
                 <option value="oldest">Sort: Oldest First</option>
-                <option value="ep-asc">Sort: EP 01 → 36</option>
+                <option value="ep-asc">Sort: EP 01 → {PROFILE.totalPosts}</option>
                 <option value="shuffle">Sort: Shuffle Vibes</option>
               </select>
             </div>
@@ -752,9 +752,9 @@ export function App() {
             <div className="empty-state">
               <div style={{ fontSize: '2.5rem' }}>☕️</div>
               <h3>No episodes matched that vibe</h3>
-              <p>Try clearing your search or switching back to all 36 episodes.</p>
+              <p>Try clearing your search or switching back to all {PROFILE.totalPosts} episodes.</p>
               <button type="button" className="btn btn-pink" onClick={resetFilters}>
-                Show All 36 Episodes
+                Show All {PROFILE.totalPosts} Episodes
               </button>
             </div>
           )}
@@ -845,7 +845,7 @@ export function App() {
                 Fami &amp; Hamsa
               </a>
               <a href="#episodes" className="btn btn-cream btn-sm">
-                All 36 Eps
+                All {PROFILE.totalPosts} Eps
               </a>
               <a
                 href={PROFILE.url}

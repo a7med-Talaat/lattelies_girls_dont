@@ -13,9 +13,9 @@ export type MoodId = 'peace' | 'main-character' | 'lost-20s' | 'trust-gut';
 export type EraId = 'launch' | 'solo-mic' | 'mce-series' | 'comeback';
 
 export interface Episode {
-  /** Chronological episode number: 1 = oldest launch post, 36 = newest */
+  /** Chronological episode number: 1 = oldest launch post, 37 = newest */
   epNumber: number;
-  /** Order as listed on TikTok profile: 1 = newest, 36 = oldest */
+  /** Order as listed on TikTok profile: 1 = newest, 37 = oldest */
   latestOrder: number;
   id: string;
   type: PostType;
@@ -47,8 +47,8 @@ export const PROFILE = {
   businessNote: 'For business inquiries, DM us💌',
   tagline: 'No filters, no foam, just truth.',
   avatar: '/media/avatar.jpg',
-  totalPosts: 36,
-  totalVideos: 27,
+  totalPosts: 37,
+  totalVideos: 28,
   totalPhotos: 9,
   hosts: [
     {
@@ -155,7 +155,7 @@ export const ERAS: {
   },
   {
     id: 'comeback',
-    range: 'EP 28 – EP 36',
+    range: 'EP 28 – EP 37',
     title: 'The Comeback & 2026 Finale',
     emoji: '🌟',
     description:
@@ -166,8 +166,31 @@ export const ERAS: {
 
 export const EPISODES: Episode[] = [
   {
-    epNumber: 36,
+    epNumber: 37,
     latestOrder: 1,
+    id: '7725504260015688980',
+    type: 'video',
+    views: 0,
+    url: 'https://www.tiktok.com/@lattelies_girls_dont/video/7725504260015688980',
+    title: 'The Final Sip of 2026: Am I Lost or Just Overwhelmed?',
+    teaser: 'Maybe we’re not lost—maybe we’re just trying to live ten different lives at the same time.',
+    fullCaption:
+      '☕️ Latte Lies | The Final Sip of 2026. 🤎 Ever felt like you want to do EVERYTHING, but somehow have no idea where to start? You want to chase every dream, fix every little thing, become a better version of yourself, experience life, make memories, and somehow have it all figured out… all at once. But between wanting more and actually doing more, there’s this little thing called being overwhelmed. Maybe we’re not lost. Maybe we’re just trying to live ten different lives at the same time. So, before 2026 comes to an end, let’s talk about the confusion, the pressure, the unfinished plans, and the feeling that there’s still so much left to do. Because you don’t have to figure it all out before the year ends. 🤎 One last conversation. One last coffee. One last sip of Latte Lies. No filters. No foam. Just truth. ☕️✨',
+    thumbnail: '/media/7725504260015688980.jpg',
+    accent: 'pink',
+    category: 'finale-2026',
+    seriesLabel: 'Final Sip of 2026',
+    era: 'comeback',
+    moods: ['lost-20s', 'peace', 'main-character'],
+    tagged: ['@_Famiii_'],
+    hashtags: ['#fyp', '#viralvideo', '#foryoupage'],
+    sound: 'original sound - lattelies_girls_dont',
+    coverText: 'Am I Lost or Just Overwhelmed 🤔?',
+    isFeatured: true,
+  },
+  {
+    epNumber: 36,
+    latestOrder: 2,
     id: '7725465658644761877',
     type: 'video',
     views: 56,
@@ -187,7 +210,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 35,
-    latestOrder: 2,
+    latestOrder: 3,
     id: '7724275947523902740',
     type: 'video',
     views: 420,
@@ -208,7 +231,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 34,
-    latestOrder: 3,
+    latestOrder: 4,
     id: '7723717521194503444',
     type: 'video',
     views: 595,
@@ -229,7 +252,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 33,
-    latestOrder: 4,
+    latestOrder: 5,
     id: '7722532716498996532',
     type: 'video',
     views: 711,
@@ -248,7 +271,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 32,
-    latestOrder: 5,
+    latestOrder: 6,
     id: '7721889955152432404',
     type: 'video',
     views: 706,
@@ -267,7 +290,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 31,
-    latestOrder: 6,
+    latestOrder: 7,
     id: '7709566566333025556',
     type: 'video',
     views: 229,
@@ -288,7 +311,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 30,
-    latestOrder: 7,
+    latestOrder: 8,
     id: '7702958906355682581',
     type: 'video',
     views: 675,
@@ -307,7 +330,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 29,
-    latestOrder: 8,
+    latestOrder: 9,
     id: '7700673158675713300',
     type: 'video',
     views: 592,
@@ -326,7 +349,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 28,
-    latestOrder: 9,
+    latestOrder: 10,
     id: '7698408708690185478',
     type: 'video',
     views: 584,
@@ -345,7 +368,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 27,
-    latestOrder: 10,
+    latestOrder: 11,
     id: '7697300905447722260',
     type: 'photo',
     views: 496,
@@ -365,7 +388,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 26,
-    latestOrder: 11,
+    latestOrder: 12,
     id: '7697297780938673429',
     type: 'video',
     views: 712,
@@ -385,7 +408,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 25,
-    latestOrder: 12,
+    latestOrder: 13,
     id: '7696192120822041877',
     type: 'video',
     views: 787,
@@ -405,7 +428,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 24,
-    latestOrder: 13,
+    latestOrder: 14,
     id: '7694318203908017409',
     type: 'video',
     views: 744,
@@ -425,7 +448,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 23,
-    latestOrder: 14,
+    latestOrder: 15,
     id: '7692382468078341428',
     type: 'video',
     views: 752,
@@ -445,7 +468,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 22,
-    latestOrder: 15,
+    latestOrder: 16,
     id: '7690941391379500308',
     type: 'video',
     views: 953,
@@ -465,7 +488,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 21,
-    latestOrder: 16,
+    latestOrder: 17,
     id: '7690565283731361044',
     type: 'video',
     views: 754,
@@ -484,7 +507,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 20,
-    latestOrder: 17,
+    latestOrder: 18,
     id: '7688766325480541461',
     type: 'video',
     views: 734,
@@ -503,7 +526,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 19,
-    latestOrder: 18,
+    latestOrder: 19,
     id: '7687636267613310229',
     type: 'video',
     views: 712,
@@ -522,7 +545,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 18,
-    latestOrder: 19,
+    latestOrder: 20,
     id: '7686513230419643668',
     type: 'video',
     views: 762,
@@ -541,7 +564,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 17,
-    latestOrder: 20,
+    latestOrder: 21,
     id: '7685417392482028821',
     type: 'video',
     views: 795,
@@ -560,7 +583,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 16,
-    latestOrder: 21,
+    latestOrder: 22,
     id: '7684679402747071765',
     type: 'video',
     views: 866,
@@ -579,7 +602,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 15,
-    latestOrder: 22,
+    latestOrder: 23,
     id: '7683926172157119765',
     type: 'video',
     views: 649,
@@ -598,7 +621,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 14,
-    latestOrder: 23,
+    latestOrder: 24,
     id: '7683198854392483092',
     type: 'video',
     views: 1167,
@@ -617,7 +640,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 13,
-    latestOrder: 24,
+    latestOrder: 25,
     id: '7682456100091890965',
     type: 'video',
     views: 942,
@@ -636,7 +659,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 12,
-    latestOrder: 25,
+    latestOrder: 26,
     id: '7682079860692749589',
     type: 'video',
     views: 975,
@@ -655,7 +678,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 11,
-    latestOrder: 26,
+    latestOrder: 27,
     id: '7681732110578879764',
     type: 'video',
     views: 1092,
@@ -674,7 +697,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 10,
-    latestOrder: 27,
+    latestOrder: 28,
     id: '7680971065002102037',
     type: 'video',
     views: 1977,
@@ -695,7 +718,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 9,
-    latestOrder: 28,
+    latestOrder: 29,
     id: '7680188272357690645',
     type: 'photo',
     views: 237,
@@ -717,7 +740,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 8,
-    latestOrder: 29,
+    latestOrder: 30,
     id: '7678727218834492692',
     type: 'photo',
     views: 219,
@@ -739,7 +762,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 7,
-    latestOrder: 30,
+    latestOrder: 31,
     id: '7678020782852705557',
     type: 'photo',
     views: 280,
@@ -761,7 +784,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 6,
-    latestOrder: 31,
+    latestOrder: 32,
     id: '7677250696101645588',
     type: 'photo',
     views: 279,
@@ -783,7 +806,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 5,
-    latestOrder: 32,
+    latestOrder: 33,
     id: '7676128882369727764',
     type: 'photo',
     views: 205,
@@ -804,7 +827,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 4,
-    latestOrder: 33,
+    latestOrder: 34,
     id: '7675400528116993300',
     type: 'photo',
     views: 1104,
@@ -825,7 +848,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 3,
-    latestOrder: 34,
+    latestOrder: 35,
     id: '7674622362322717972',
     type: 'photo',
     views: 255,
@@ -847,7 +870,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 2,
-    latestOrder: 35,
+    latestOrder: 36,
     id: '7674309033188134164',
     type: 'video',
     views: 2289,
@@ -869,7 +892,7 @@ export const EPISODES: Episode[] = [
   },
   {
     epNumber: 1,
-    latestOrder: 36,
+    latestOrder: 37,
     id: '7674307003048578325',
     type: 'video',
     views: 553,
