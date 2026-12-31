@@ -1,13 +1,15 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowUpRight,
   Dice5,
   Heart,
   Mail,
+  Menu,
   Play,
   RotateCcw,
   Search,
   Sparkles,
+  X,
 } from 'lucide-react';
 import {
   CATEGORIES,
@@ -53,6 +55,20 @@ export function App() {
   const [activeMood, setActiveMood] = useState<MoodId | null>(null);
   const [moodPick, setMoodPick] = useState<Episode | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
 
   // Live Interactive Duo state
   const [duoSpeaker, setDuoSpeaker] = useState<CharacterId>('fami');
@@ -237,17 +253,102 @@ export function App() {
             </a>
           </nav>
 
-          <a
-            href={PROFILE.url}
-            target="_blank"
-            rel="noreferrer"
-            className="btn btn-pink btn-sm"
-          >
-            Follow on TikTok
-            <ArrowUpRight size={15} />
-          </a>
+          <div className="nav-right-actions">
+            <a
+              href={PROFILE.url}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-pink btn-sm nav-follow-btn"
+            >
+              Follow on TikTok
+              <ArrowUpRight size={15} />
+            </a>
+
+            <button
+              type="button"
+              className="mobile-menu-btn"
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
+            >
+              {mobileMenuOpen ? <X size={21} /> : <Menu size={21} />}
+            </button>
+          </div>
         </div>
       </header>
+
+      {/* ==================== MOBILE SLIDE-OUT MENU ==================== */}
+      {mobileMenuOpen && (
+        <div
+          className="mobile-menu-backdrop"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setMobileMenuOpen(false);
+          }}
+        >
+          <aside
+            id="mobile-nav-drawer"
+            className="mobile-menu-drawer stripe-bg"
+            aria-label="Mobile navigation"
+          >
+            <div className="mobile-drawer-head">
+              <div className="nav-brand">
+                <img src={PROFILE.avatar} alt={PROFILE.displayName} className="nav-avatar" />
+                <span className="nav-brand-text">
+                  <span className="nav-brand-top">LATTE LIES</span>
+                  <span className="nav-brand-sub">Girls Don&rsquo;t</span>
+                </span>
+              </div>
+              <button
+                type="button"
+                className="mobile-menu-btn"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close navigation menu"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <nav className="mobile-drawer-links">
+              {[
+                { href: '#featured', emoji: '✨', label: 'Hot Pours' },
+                { href: '#games', emoji: '🎮', label: 'Mini Games' },
+                { href: '#ticket', emoji: '🎟️', label: 'Your Ticket' },
+                { href: '#besties', emoji: '🎙️', label: 'Fami & Hamsa' },
+                { href: '#mood-pull', emoji: '☕️', label: 'Mood Pull' },
+                { href: '#episodes', emoji: '🍒', label: 'All 36 Eps' },
+                { href: '#eras', emoji: '📖', label: 'The 4 Eras' },
+                { href: '#about', emoji: '💌', label: 'Collabs & About' },
+              ].map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="mobile-drawer-link"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  <span className="mobile-link-emoji">{item.emoji}</span>
+                  <span>{item.label}</span>
+                  <ArrowUpRight size={16} className="mobile-link-arrow" />
+                </a>
+              ))}
+            </nav>
+
+            <div className="mobile-drawer-footer">
+              <a
+                href={PROFILE.url}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-pink"
+                style={{ width: '100%' }}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Follow {PROFILE.handle}
+                <ArrowUpRight size={16} />
+              </a>
+            </div>
+          </aside>
+        </div>
+      )}
 
       {/* ==================== MARQUEE TICKER ==================== */}
       <div className="marquee-bar" aria-hidden="true">
