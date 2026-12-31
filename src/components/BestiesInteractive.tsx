@@ -89,7 +89,7 @@ export const BestiesStage: React.FC<BestiesStageProps> = ({ onReact }) => {
             onClick={() => talk(speaker === 'fami' ? 'hamsa' : 'fami', 'pepTalks')}
           >
             <Sparkles size={14} />
-            Switch to {speaker === 'fami' ? 'Hamsa' : 'Fami'}
+            Switch to {speaker === 'fami' ? 'Hams' : 'Fami'}
           </button>
         </div>
       </div>
@@ -141,7 +141,7 @@ export const FloatingBestieWidget: React.FC<FloatingBestieWidgetProps> = ({
                 </button>
               ))}
               <div>
-                <strong>{activeChar.name} &amp; {speaker === 'fami' ? 'Hamsa' : 'Fami'}</strong>
+                <strong>{activeChar.name} &amp; {speaker === 'fami' ? 'Hams' : 'Fami'}</strong>
                 <span>Tap a face to swap hosts!</span>
               </div>
             </div>
@@ -222,7 +222,7 @@ export const FloatingBestieWidget: React.FC<FloatingBestieWidgetProps> = ({
               setShowBubble(false);
               setOpen(true);
             }}
-            aria-label="Open interactive chat with Fami and Hamsa"
+            aria-label="Open interactive chat with Fami and Hams"
           >
             <img
               src={CHARACTERS.fami.avatar}
@@ -231,7 +231,7 @@ export const FloatingBestieWidget: React.FC<FloatingBestieWidgetProps> = ({
             />
             <img
               src={CHARACTERS.hamsa.avatar}
-              alt="Hamsa"
+              alt="Hams"
               className="duo-btn-face duo-right"
             />
             <span className="duo-btn-label">

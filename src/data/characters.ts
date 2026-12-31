@@ -68,10 +68,10 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
   },
   hamsa: {
     id: 'hamsa',
-    name: 'Hamsa',
+    name: 'Hams',
     handle: '@hamsadel10',
     title: 'Scrapbook Queen & Hype Bestie',
-    avatar: '/media/hamsa-character.jpg',
+    avatar: '/media/hams-character.jpg',
     accent: 'blue',
     tiktokUrl: 'https://www.tiktok.com/@hamsadel10',
     signatureDrink: 'Iced Strawberry Matcha Cream',

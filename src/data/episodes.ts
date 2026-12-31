@@ -62,11 +62,11 @@ export const PROFILE = {
     },
     {
       id: 'hamsa' as const,
-      name: 'Hamsa',
+      name: 'Hams',
       handle: '@hamsadel10',
       role: 'Co-Creator & Creative Girlhood',
       vibe: 'Scrapbook carousels, coffee-shop chaotic magic & 20s survival guides.',
-      avatar: '/media/hamsa-character.jpg',
+      avatar: '/media/hams-character.jpg',
       tiktokUrl: 'https://www.tiktok.com/@hamsadel10',
     },
   ],

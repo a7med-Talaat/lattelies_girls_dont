@@ -709,7 +709,7 @@ const SpinWheelGame: React.FC<MiniGamesProps> = ({ onSelectEpisode, onReact }) =
         <span className="pill-sticker pink">🎡 Today&rsquo;s Assignment</span>
         <h3>Spin for Your Main Character Move!</h3>
         <p>
-          Indecisive today? Give the pastel café wheel a spin and let Fami &amp; Hamsa pick your vibe + matching episode.
+          Indecisive today? Give the pastel café wheel a spin and let Fami &amp; Hams pick your vibe + matching episode.
         </p>
         <button type="button" className="btn btn-pink" onClick={spin} disabled={spinning}>
           <Dices size={17} />

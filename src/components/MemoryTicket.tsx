@@ -74,9 +74,9 @@ const CAFE_SEATS = [
 ];
 
 const SIGNATURES = [
-  { id: 'both', label: 'Fami & Hamsa', line: 'With all our love, Fami & Hamsa' },
+  { id: 'both', label: 'Fami & Hams', line: 'With all our love, Fami & Hams' },
   { id: 'fami', label: 'Fami', line: 'With love from the mic, Fami' },
-  { id: 'hamsa', label: 'Hamsa', line: 'Scrapbook love, Hamsa' },
+  { id: 'hamsa', label: 'Hams', line: 'Scrapbook love, Hams' },
 ] as const;
 
 interface MemoryTicketProps {
@@ -281,7 +281,7 @@ export const MemoryTicket: React.FC<MemoryTicketProps> = ({ onReact }) => {
       const [logoImg, famiImg, hamsaImg] = await Promise.all([
         loadImage('/media/avatar.jpg'),
         loadImage('/media/fami-character.jpg'),
-        loadImage('/media/hamsa-character.jpg'),
+        loadImage('/media/hams-character.jpg'),
       ]);
 
       // 2x Retina export (2000 x 1040 px) for ultra-crisp Stories & printing
@@ -690,7 +690,7 @@ export const MemoryTicket: React.FC<MemoryTicketProps> = ({ onReact }) => {
                 <img src="/media/fami-character.jpg" alt="Fami" />
               )}
               {(signatureId === 'both' || signatureId === 'hamsa') && (
-                <img src="/media/hamsa-character.jpg" alt="Hamsa" />
+                <img src="/media/hams-character.jpg" alt="Hams" />
               )}
             </div>
 

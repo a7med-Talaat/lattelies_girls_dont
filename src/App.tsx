@@ -38,7 +38,7 @@ type SortMode = 'latest' | 'oldest' | 'ep-asc' | 'shuffle';
 
 const MARQUEE_ITEMS = [
   'NO FILTERS • NO FOAM • JUST TRUTH',
-  'CHAT WITH FAMI & HAMSA',
+  'CHAT WITH FAMI & HAMS',
   '4 GIRLY MINI-GAMES LIVE',
   'MAIN CHARACTER ENERGY',
   '37 TIKTOK EPISODES BREWING',
@@ -243,7 +243,7 @@ export function App() {
               Your Ticket
             </a>
             <a href="#besties" className="nav-link">
-              Fami &amp; Hamsa
+              Fami &amp; Hams
             </a>
             <a href="#episodes" className="nav-link">
               All {PROFILE.totalPosts} Eps
@@ -314,7 +314,7 @@ export function App() {
                 { href: '#featured', emoji: '✨', label: 'Hot Pours' },
                 { href: '#games', emoji: '🎮', label: 'Mini Games' },
                 { href: '#ticket', emoji: '🎟️', label: 'Your Ticket' },
-                { href: '#besties', emoji: '🎙️', label: 'Fami & Hamsa' },
+                { href: '#besties', emoji: '🎙️', label: 'Fami & Hams' },
                 { href: '#mood-pull', emoji: '☕️', label: 'Mood Pull' },
                 { href: '#episodes', emoji: '🍒', label: `All ${PROFILE.totalPosts} Eps` },
                 { href: '#eras', emoji: '📖', label: 'The 4 Eras' },
@@ -433,10 +433,10 @@ export function App() {
               type="button"
               className="hero-mini-polaroid polaroid-right"
               onClick={() => document.getElementById('besties')?.scrollIntoView({ behavior: 'smooth' })}
-              aria-label="Chat with Hamsa"
+              aria-label="Chat with Hams"
             >
-              <img src="/media/hamsa-character.jpg" alt="Hamsa character" />
-              <span>🎀 Hamsa</span>
+              <img src="/media/hams-character.jpg" alt="Hams character" />
+              <span>🎀 Hams</span>
             </button>
           </div>
         </div>
@@ -538,7 +538,7 @@ export function App() {
                 <Heart size={13} fill="currentColor" /> Interactive Hosts
               </span>
               <h2 className="section-title">
-                Hang Out With <em>Fami &amp; Hamsa</em>
+                Hang Out With <em>Fami &amp; Hams</em>
               </h2>
               <p className="section-sub">
                 Tap either girl to chat, grab a pep talk, get your outfit rated, or hear a brutally honest latte lie!
@@ -842,7 +842,7 @@ export function App() {
                 Mini Games
               </a>
               <a href="#besties" className="btn btn-cream btn-sm">
-                Fami &amp; Hamsa
+                Fami &amp; Hams
               </a>
               <a href="#episodes" className="btn btn-cream btn-sm">
                 All {PROFILE.totalPosts} Eps
