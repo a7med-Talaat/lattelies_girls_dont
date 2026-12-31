@@ -107,7 +107,9 @@ export const EpisodeModal: React.FC<EpisodeModalProps> = ({
             )}
           </div>
 
-          <div className="modal-caption-box">{episode.fullCaption}</div>
+          <div className="modal-caption-box" key={episode.id}>
+            {episode.fullCaption}
+          </div>
 
           {episode.coverText && (
             <div className="modal-cover-quote">
